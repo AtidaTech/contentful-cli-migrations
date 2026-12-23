@@ -8,10 +8,15 @@ permissions:
   contents: read
 jobs:
   check:
+    name: check (${{ matrix.node }})
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node: ['24.22.1']
+        include:
+          - node: '24.22.1'
+            npm: '12.2.1'
+          - node: '26.15.1'
+            npm: '12.2.3'
     steps:
       - uses: actions/checkout@v7
         with:
@@ -21,7 +26,7 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
           package-manager-cache: false
-      - run: npm install --global npm@12.2.1
+      - run: npm install --global npm@${{ matrix.npm }}
       # Needed until helpers is published and the registry lockfile is refreshed.
       - id: bootstrap
         working-directory: package
